@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palácio da Beleza - Cida Cabelos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-light: #F4E4BC;
+            --gold-dark: #AA8C2C;
+            --black-primary: #0a0a0a;
+            --black-secondary: #1a1a1a;
+            --black-tertiary: #2d2d2d;
+            --text-light: #f5f5f5;
+            --text-muted: #888;
+            --success: #28a745;
+            --danger: #dc3545;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: linear-gradient(135deg, var(--black-primary) 0%, var(--black-secondary) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animações */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes pulse-gold {
+            0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.6); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Header */
+        header {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--gold-primary);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--black-primary);
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            animation: pulse-gold 3s infinite;
+        }
+
+        .brand-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, var(--gold-primary), var(--gold-light), var(--gold-primary));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+            letter-spacing: 2px;
+        }
+
+        .brand-text p {
+            color: var(--gold-light);
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .admin-btn {
+            background: transparent;
+            border: 2px solid var(--gold-primary);
+            color: var(--gold-primary);
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Lato', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+        }
+
+        .admin-btn:hover {
+            background: var(--gold-primary);
+            color: var(--black-primary);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 100px;
+            padding: 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Hero Section com Logo */
+        .hero {
+            text-align: center;
+            padding: 2rem 0 4rem;
+            animation: fadeInUp 1s ease;
+            position: relative;
+        }
+
+        .logo-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        .salon-logo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 4px solid var(--gold-primary);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.3), inset 0 0 60px rgba(0,0,0,0.5);
+            object-fit: cover;
+            animation: pulse-gold 4s infinite;
+            background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+            padding: 10px;
+        }
+
+        .logo-ring {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 2px solid transparent;
+            border-top: 2px solid var(--gold-primary);
+            border-radius: 50%;
+            animation: rotate 10s linear infinite;
+        }
+
+        .logo-ring:nth-child(2) {
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            border-top: 2px solid var(--gold-light);
+            animation: rotate 15s linear infinite reverse;
+        }
+
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+
+        /* Info Cards */
+        .info-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .info-card {
+            background: linear-gradient(145deg, var(--black-secondary), var(--black-tertiary));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .info-card:hover::before {
+            left: 100%;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .info-card i {
+            font-size: 2.5rem;
+            color: var(--gold-primary);
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .info-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-light);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .info-card p, .info-card a {
+            color: var(--text-muted);
+            text-decoration: none;
+            line-height: 1.6;
+            transition: color 0.3s;
+        }
+
+        .info-card a:hover {
+            color: var(--gold-primary);
+        }
+
+        .map-actions {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .map-btn {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .map-btn:hover {
+            background: var(--gold-primary);
+            color: var(--black-primary);
+        }
+
+        /* Services Section */
+        .services-section {
+            margin: 5rem 0;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold-primary);
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: linear-gradient(145deg, var(--black-secondary), var(--black-tertiary));
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold-primary), var(--gold-light));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: var(--gold-primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .service-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .service-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        .service-price {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: var(--black-primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .service-note {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+
+        /* Booking Section */
+        .booking-section {
+            background: linear-gradient(145deg, var(--black-secondary), var(--black-tertiary));
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 25px;
+            padding: 3rem;
+            margin: 5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .booking-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        .booking-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .booking-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--gold-primary);
+            margin-bottom: 1rem;
+        }
+
+        .booking-form {
+            max-width: 500px;
+            margin: 2rem auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50px;
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: var(--black-primary);
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, var(--black-secondary), var(--black-tertiary));
+            border: 2px solid var(--gold-primary);
+            border-radius: 25px;
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.4s;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--gold-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: rotate(90deg);
+        }
+
+        .modal h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .admin-form input {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .admin-form input:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+        }
+
+        .admin-form button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            border: none;
+            border-radius: 10px;
+            color: var(--black-primary);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .admin-form button:hover {
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--black-primary);
+            z-index: 3000;
+            overflow-y: auto;
+        }
+
+        .admin-panel.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, var(--black-secondary), var(--black-tertiary));
+            border-bottom: 2px solid var(--gold-primary);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .admin-header h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-primary);
+            font-size: 1.8rem;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 2px solid #ff4444;
+            color: #ff4444;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .logout-btn:hover {
+            background: #ff4444;
+            color: white;
+        }
+
+        .admin-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .admin-nav {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .nav-btn.active, .nav-btn:hover {
+            background: var(--gold-primary);
+            color: var(--black-primary);
+        }
+
+        .admin-section {
+            display: none;
+            background: linear-gradient(145deg, var(--black-secondary), var(--black-tertiary));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.5s;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .admin-section h3 {
+            color: var(--gold-light);
+            margin-bottom: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Finance Section */
+        .finance-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-primary);
+        }
+
+        .summary-card i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-card.receitas i { color: var(--success); }
+        .summary-card.despesas i { color: var(--danger); }
+        .summary-card.saldo i { color: var(--gold-primary); }
+
+        .summary-card h4 {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .summary-card .amount {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .summary-card.receitas .amount { color: var(--success); }
+        .summary-card.despesas .amount { color: var(--danger); }
+        .summary-card.saldo .amount { color: var(--gold-primary); }
+
+        .finance-form {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            align-items: end;
+        }
+
+        .finance-form input, .finance-form select {
+            padding: 0.8rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .finance-form input:focus, .finance-form select:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+        }
+
+        .transaction-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .transaction-item {
+            background: rgba(0, 0, 0, 0.2);
+            border-left: 4px solid;
+            border-radius: 0 12px 12px 0;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .transaction-item.receita {
+            border-left-color: var(--success);
+        }
+
+        .transaction-item.despesa {
+            border-left-color: var(--danger);
+        }
+
+        .transaction-item:hover {
+            background: rgba(212, 175, 55, 0.05);
+            transform: translateX(5px);
+        }
+
+        .transaction-info h4 {
+            color: var(--gold-light);
+            margin-bottom: 0.3rem;
+        }
+
+        .transaction-info p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .transaction-amount {
+            font-size: 1.3rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .transaction-amount.receita { color: var(--success); }
+        .transaction-amount.despesa { color: var(--danger); }
+
+        .delete-transaction {
+            background: none;
+            border: none;
+            color: #ff4444;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .delete-transaction:hover {
+            transform: scale(1.2);
+        }
+
+        .filter-section {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-section input, .filter-section select {
+            padding: 0.6rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            color: var(--text-light);
+        }
+
+        .service-form {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr auto;
+            gap: 1rem;
+            align-items: end;
+        }
+
+        .service-form input, .service-form select {
+            padding: 0.8rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .service-form input:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--gold-primary);
+            cursor: pointer;
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: var(--black-primary);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            height: fit-content;
+        }
+
+        .add-btn:hover {
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .service-item {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .service-item:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .service-info h4 {
+            color: var(--gold-light);
+            margin-bottom: 0.2rem;
+        }
+
+        .service-info span {
+            color: var(--gold-primary);
+            font-weight: 700;
+        }
+
+        .service-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .edit-btn, .delete-btn {
+            background: none;
+            border: 1px solid;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .edit-btn {
+            border-color: var(--gold-primary);
+            color: var(--gold-primary);
+        }
+
+        .edit-btn:hover {
+            background: var(--gold-primary);
+            color: var(--black-primary);
+        }
+
+        .delete-btn {
+            border-color: #ff4444;
+            color: #ff4444;
+        }
+
+        .delete-btn:hover {
+            background: #ff4444;
+            color: white;
+        }
+
+        .appointments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .appointment-item {
+            background: rgba(0, 0, 0, 0.2);
+            border-left: 4px solid var(--gold-primary);
+            border-radius: 0 12px 12px 0;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .appointment-info h4 {
+            color: var(--gold-light);
+            margin-bottom: 0.3rem;
+        }
+
+        .appointment-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 3rem;
+            font-style: italic;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black-secondary);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--gold-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-primary);
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--gold-primary);
+            color: var(--black-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .salon-logo {
+                width: 150px;
+                height: 150px;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .form-row, .finance-form {
+                grid-template-columns: 1fr;
+            }
+
+            .finance-form {
+                gap: 0.5rem;
+            }
+
+            .booking-section {
+                padding: 2rem 1rem;
+            }
+
+            .info-section {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-nav {
+                justify-content: center;
+            }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: var(--black-primary);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transform: translateX(400px);
+            transition: transform 0.3s;
+            z-index: 4000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* Chart Container */
+        .chart-container {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            height: 300px;
+            position: relative;
+        }
+
+        .chart-bar {
+            display: flex;
+            align-items: end;
+            justify-content: space-around;
+            height: 200px;
+            margin-top: 2rem;
+            padding: 0 1rem;
+        }
+
+        .bar-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .bar {
+            width: 60px;
+            background: linear-gradient(to top, var(--gold-dark), var(--gold-primary));
+            border-radius: 8px 8px 0 0;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .bar:hover {
+            opacity: 0.8;
+            transform: scaleY(1.05);
+        }
+
+        .bar-label {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gold-primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon">PB</div>
+                <div class="brand-text">
+                    <h1>Palácio da Beleza</h1>
+                    <p>Cida Cabelos</p>
+                </div>
+            </div>
+            <button class="admin-btn" onclick="openLoginModal()">
+                <i class="fas fa-lock"></i> Área Administrativa
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section com Logo -->
+        <section class="hero">
+            <div class="logo-container">
+                <div class="logo-ring"></div>
+                <div class="logo-ring"></div>
+                <img src="/mnt/kimi/upload/Screenshot_2026-02-13-16-34-01-654_com.instagram.android.jpg" alt="Logo Palácio da Beleza" class="salon-logo" id="mainLogo">
+            </div>
+            <h2>Realce sua Beleza</h2>
+            <p>Transforme seu visual no Palácio da Beleza. Oferecemos serviços exclusivos de cabelereiro com atendimento personalizado e profissional de excelência.</p>
+        </section>
+
+        <!-- Info Section -->
+        <section class="info-section">
+            <div class="info-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Localização</h3>
+                <p>Avenida Professor Santos Ferraz, 326<br>Poço, Maceió - AL<br>CEP 57025-040</p>
+                <div class="map-actions">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Avenida+Professor+Santos+Ferraz,+326,+Poço,+Maceió,+AL,+57025-040" target="_blank" class="map-btn">
+                        <i class="fas fa-map"></i> Google Maps
+                    </a>
+                    <a href="https://m.uber.com/ul/?action=setPickup&dropoff[formatted_address]=Avenida%20Professor%20Santos%20Ferraz,%20326,%20Poço,%20Maceió,%20AL&dropoff[latitude]=-9.6658&dropoff[longitude]=-35.7357" target="_blank" class="map-btn">
+                        <i class="fas fa-taxi"></i> Uber
+                    </a>
+                    <a href="https://99app.com/route?destination=-9.6658,-35.7357" target="_blank" class="map-btn">
+                        <i class="fas fa-car"></i> 99
+                    </a>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <i class="fab fa-whatsapp"></i>
+                <h3>Contato</h3>
+                <p>Agende seu horário pelo WhatsApp</p>
+                <a href="https://wa.me/5582999190820" target="_blank" style="font-size: 1.3rem; color: var(--gold-primary); font-weight: 700; display: inline-block; margin-top: 0.5rem;">
+                    (82) 99919-0820
+                </a>
+            </div>
+
+            <div class="info-card">
+                <i class="fas fa-clock"></i>
+                <h3>Horário de Funcionamento</h3>
+                <p>Segunda a Sábado<br>09:00 - 19:00<br><br>Domingo<br>Fechado</p>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services-section">
+            <div class="section-title">
+                <h2>Nossos Serviços</h2>
+                <p>Valores a partir de - consulte valores específicos pelo WhatsApp</p>
+            </div>
+            <div class="services-grid" id="servicesGrid">
+                <!-- Serviços serão carregados dinamicamente -->
+            </div>
+        </section>
+
+        <!-- Booking Section -->
+        <section class="booking-section">
+            <div class="booking-content">
+                <h2>Agende seu Horário</h2>
+                <p>Deixe seus dados que entraremos em contato para confirmar seu agendamento</p>
+                <form class="booking-form" onsubmit="handleBooking(event)">
+                    <div class="form-group">
+                        <input type="text" id="clientName" placeholder="Seu nome completo" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="clientPhone" placeholder="Seu WhatsApp (ex: 82999999999)" required>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-calendar-check"></i> Solicitar Agendamento
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="https://wa.me/5582999190820" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            </div>
+            <p>&copy; 2026 Palácio da Beleza - Cida Cabelos. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeLoginModal()"><i class="fas fa-times"></i></button>
+            <h2><i class="fas fa-crown"></i> Acesso Administrativo</h2>
+            <form class="admin-form" onsubmit="handleLogin(event)">
+                <input type="email" id="adminEmail" placeholder="E-mail" required>
+                <input type="password" id="adminPassword" placeholder="Senha" required>
+                <button type="submit">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h2><i class="fas fa-crown"></i> Painel Administrativo - Palácio da Beleza</h2>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Sair
+            </button>
+        </div>
+        
+        <div class="admin-container">
+            <!-- Navegação -->
+            <div class="admin-nav">
+                <button class="nav-btn active" onclick="showSection('services')">
+                    <i class="fas fa-cut"></i> Serviços
+                </button>
+                <button class="nav-btn" onclick="showSection('finance')">
+                    <i class="fas fa-chart-line"></i> Financeiro
+                </button>
+                <button class="nav-btn" onclick="showSection('appointments')">
+                    <i class="fas fa-calendar-alt"></i> Agendamentos
+                </button>
+            </div>
+
+            <!-- Seção de Serviços -->
+            <div class="admin-section active" id="servicesSection">
+                <h3><i class="fas fa-cut"></i> Gerenciar Serviços</h3>
+                <form class="service-form" onsubmit="handleAddService(event)">
+                    <div class="form-row">
+                        <input type="text" id="serviceName" placeholder="Nome do serviço" required>
+                        <input type="text" id="servicePrice" placeholder="Preço (ex: 50,00)" required>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="isStartingPrice" checked>
+                            <label for="isStartingPrice">A partir de</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="add-btn">
+                        <i class="fas fa-plus"></i> Adicionar Serviço
+                    </button>
+                </form>
+                
+                <div class="services-list" id="adminServicesList">
+                    <!-- Lista de serviços para admin -->
+                </div>
+            </div>
+
+            <!-- Seção Financeira -->
+            <div class="admin-section" id="financeSection">
+                <h3><i class="fas fa-chart-line"></i> Gestão Financeira</h3>
+                
+                <!-- Resumo -->
+                <div class="finance-summary">
+                    <div class="summary-card receitas">
+                        <i class="fas fa-arrow-up"></i>
+                        <h4>Total Receitas</h4>
+                        <div class="amount" id="totalReceitas">R$ 0,00</div>
+                    </div>
+                    <div class="summary-card despesas">
+                        <i class="fas fa-arrow-down"></i>
+                        <h4>Total Despesas</h4>
+                        <div class="amount" id="totalDespesas">R$ 0,00</div>
+                    </div>
+                    <div class="summary-card saldo">
+                        <i class="fas fa-wallet"></i>
+                        <h4>Saldo</h4>
+                        <div class="amount" id="saldoTotal">R$ 0,00</div>
+                    </div>
+                </div>
+
+                <!-- Gráfico Simples -->
+                <div class="chart-container">
+                    <h4 style="color: var(--gold-light); margin-bottom: 1rem;">Visão Mensal</h4>
+                    <div class="chart-bar" id="monthlyChart">
+                        <!-- Barras geradas dinamicamente -->
+                    </div>
+                </div>
+
+                <!-- Filtros -->
+                <div class="filter-section">
+                    <input type="month" id="filterMonth" onchange="filterTransactions()">
+                    <select id="filterType" onchange="filterTransactions()">
+                        <option value="all">Todos</option>
+                        <option value="receita">Receitas</option>
+                        <option value="despesa">Despesas</option>
+                    </select>
+                    <button class="add-btn" onclick="exportFinanceData()">
+                        <i class="fas fa-download"></i> Exportar
+                    </button>
+                </div>
+
+                <!-- Formulário de Transação -->
+                <form class="finance-form" onsubmit="handleAddTransaction(event)">
+                    <input type="text" id="transactionDesc" placeholder="Descrição (ex: Corte Maria, Aluguel, Produtos)" required>
+                    <input type="number" step="0.01" id="transactionValue" placeholder="Valor (R$)" required>
+                    <select id="transactionType" required>
+                        <option value="receita">Receita</option>
+                        <option value="despesa">Despesa</option>
+                    </select>
+                    <input type="date" id="transactionDate" required>
+                    <button type="submit" class="add-btn">
+                        <i class="fas fa-plus"></i> Adicionar
+                    </button>
+                </form>
+
+                <!-- Lista de Transações -->
+                <div class="transaction-list" id="transactionList">
+                    <!-- Transações serão listadas aqui -->
+                </div>
+            </div>
+
+            <!-- Seção de Agendamentos -->
+            <div class="admin-section" id="appointmentsSection">
+                <h3><i class="fas fa-calendar-alt"></i> Agendamentos Solicitados</h3>
+                <div class="appointments-list" id="appointmentsList">
+                    <!-- Lista de agendamentos -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Dados iniciais
+        let services = [
+            { id: 1, name: "Corte Feminino", price: "45,00", isStartingPrice: true },
+            { id: 2, name: "Corte Masculino", price: "35,00", isStartingPrice: false },
+            { id: 3, name: "Coloração", price: "120,00", isStartingPrice: true },
+            { id: 4, name: "Mechas/Luzes", price: "180,00", isStartingPrice: true },
+            { id: 5, name: "Escova", price: "40,00", isStartingPrice: true },
+            { id: 6, name: "Hidratação", price: "60,00", isStartingPrice: true },
+            { id: 7, name: "Progressiva", price: "200,00", isStartingPrice: true },
+            { id: 8, name: "Penteado", price: "80,00", isStartingPrice: true }
+        ];
+
+        let appointments = [];
+        let transactions = [];
+        let editingServiceId = null;
+        let editingTransactionId = null;
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            renderServices();
+            loadFromLocalStorage();
+            
+            // Set today's date as default for transaction date
+            document.getElementById('transactionDate').valueAsDate = new Date();
+            
+            // Carregar logo
+            const logoImg = document.getElementById('mainLogo');
+            logoImg.onerror = function() {
+                this.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjkwIiBmaWxsPSIjMWE0YjA4IiBzdHJva2U9IiNkNGFmMzciIHN0cm9rZS13aWR0aD0iNCIvPgogIDx0ZXh0IHg9IjEwMCIgeT0iMTIwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNjAiIGZpbGw9IiNkNGFmMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiPlBCPC90ZXh0Pgo8L3N2Zz4=';
+            };
+        });
+
+        // Renderizar serviços na página principal
+        function renderServices() {
+            const grid = document.getElementById('servicesGrid');
+            grid.innerHTML = services.map(service => `
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-name">${service.name}</div>
+                        <div class="service-price">
+                            ${service.isStartingPrice ? 'a partir de ' : ''}R$ ${service.price}
+                        </div>
+                    </div>
+                    <div class="service-note">* Valor pode variar conforme o trabalho necessário</div>
+                </div>
+            `).join('');
+        }
+
+        // Abrir/fechar modal de login
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        // Login
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+
+            if (email === 'admin@palaciodabelezza.com' && password === '120381Cida') {
+                closeLoginModal();
+                document.getElementById('adminPanel').classList.add('active');
+                renderAdminServices();
+                renderAppointments();
+                updateFinanceSummary();
+                renderTransactions();
+                showToast('Bem-vinda, Cida! Painel administrativo aberto.');
+            } else {
+                showToast('E-mail ou senha incorretos!');
+            }
+        }
+
+        // Logout
+        function logout() {
+            document.getElementById('adminPanel').classList.remove('active');
+            document.getElementById('adminEmail').value = '';
+            document.getElementById('adminPassword').value = '';
+            showToast('Logout realizado com sucesso!');
+        }
+
+        // Navegação entre seções
+        function showSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(section + 'Section').classList.add('active');
+            event.target.classList.add('active');
+            
+            if (section === 'finance') {
+                updateFinanceSummary();
+                renderTransactions();
+                renderMonthlyChart();
+            }
+        }
+
+        // Adicionar serviço
+        function handleAddService(e) {
+            e.preventDefault();
+            const name = document.getElementById('serviceName').value;
+            const price = document.getElementById('servicePrice').value;
+            const isStartingPrice = document.getElementById('isStartingPrice').checked;
+
+            if (editingServiceId) {
+                const index = services.findIndex(s => s.id === editingServiceId);
+                if (index !== -1) {
+                    services[index] = { id: editingServiceId, name, price, isStartingPrice };
+                    showToast('Serviço atualizado com sucesso!');
+                }
+                editingServiceId = null;
+                document.querySelector('.add-btn').innerHTML = '<i class="fas fa-plus"></i> Adicionar Serviço';
+            } else {
+                const newService = {
+                    id: Date.now(),
+                    name,
+                    price,
+                    isStartingPrice
+                };
+                services.push(newService);
+                showToast('Serviço adicionado com sucesso!');
+            }
+
+            document.getElementById('serviceName').value = '';
+            document.getElementById('servicePrice').value = '';
+            document.getElementById('isStartingPrice').checked = true;
+            
+            renderServices();
+            renderAdminServices();
+            saveToLocalStorage();
+        }
+
+        // Renderizar serviços no admin
+        function renderAdminServices() {
+            const list = document.getElementById('adminServicesList');
+            if (services.length === 0) {
+                list.innerHTML = '<div class="empty-state">Nenhum serviço cadastrado</div>';
+                return;
+            }
+
+            list.innerHTML = services.map(service => `
+                <div class="service-item">
+                    <div class="service-info">
+                        <h4>${service.name}</h4>
+                        <span>${service.isStartingPrice ? 'a partir de ' : ''}R$ ${service.price}</span>
+                    </div>
+                    <div class="service-actions">
+                        <button class="edit-btn" onclick="editService(${service.id})">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                        <button class="delete-btn" onclick="deleteService(${service.id})">
+                            <i class="fas fa-trash"></i> Excluir
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Editar serviço
+        function editService(id) {
+            const service = services.find(s => s.id === id);
+            if (service) {
+                document.getElementById('serviceName').value = service.name;
+                document.getElementById('servicePrice').value = service.price;
+                document.getElementById('isStartingPrice').checked = service.isStartingPrice;
+                editingServiceId = id;
+                document.querySelector('#servicesSection .add-btn').innerHTML = '<i class="fas fa-save"></i> Salvar Alterações';
+                document.getElementById('serviceName').focus();
+            }
+        }
+
+        // Excluir serviço
+        function deleteService(id) {
+            if (confirm('Tem certeza que deseja excluir este serviço?')) {
+                services = services.filter(s => s.id !== id);
+                renderServices();
+                renderAdminServices();
+                saveToLocalStorage();
+                showToast('Serviço excluído com sucesso!');
+            }
+        }
+
+        // SISTEMA FINANCEIRO
+        function handleAddTransaction(e) {
+            e.preventDefault();
+            
+            const desc = document.getElementById('transactionDesc').value;
+            const value = parseFloat(document.getElementById('transactionValue').value);
+            const type = document.getElementById('transactionType').value;
+            const date = document.getElementById('transactionDate').value;
+
+            if (editingTransactionId) {
+                const index = transactions.findIndex(t => t.id === editingTransactionId);
+                if (index !== -1) {
+                    transactions[index] = { id: editingTransactionId, desc, value, type, date };
+                    showToast('Transação atualizada!');
+                }
+                editingTransactionId = null;
+                e.target.querySelector('.add-btn').innerHTML = '<i class="fas fa-plus"></i> Adicionar';
+            } else {
+                const transaction = {
+                    id: Date.now(),
+                    desc,
+                    value,
+                    type,
+                    date
+                };
+                transactions.push(transaction);
+                showToast('Transação adicionada!');
+            }
+
+            e.target.reset();
+            document.getElementById('transactionDate').valueAsDate = new Date();
+            
+            updateFinanceSummary();
+            renderTransactions();
+            renderMonthlyChart();
+            saveToLocalStorage();
+        }
+
+        function updateFinanceSummary() {
+            const receitas = transactions
+                .filter(t => t.type === 'receita')
+                .reduce((sum, t) => sum + t.value, 0);
+            
+            const despesas = transactions
+                .filter(t => t.type === 'despesa')
+                .reduce((sum, t) => sum + t.value, 0);
+            
+            const saldo = receitas - despesas;
+
+            document.getElementById('totalReceitas').textContent = formatCurrency(receitas);
+            document.getElementById('totalDespesas').textContent = formatCurrency(despesas);
+            document.getElementById('saldoTotal').textContent = formatCurrency(saldo);
+            
+            // Colorir saldo negativo
+            const saldoEl = document.getElementById('saldoTotal');
+            if (saldo < 0) {
+                saldoEl.style.color = 'var(--danger)';
+            } else {
+                saldoEl.style.color = 'var(--gold-primary)';
+            }
+        }
+
+        function renderTransactions() {
+            const list = document.getElementById('transactionList');
+            const filterMonth = document.getElementById('filterMonth').value;
+            const filterType = document.getElementById('filterType').value;
+
+            let filtered = transactions;
+
+            if (filterMonth) {
+                filtered = filtered.filter(t => t.date.startsWith(filterMonth));
+            }
+            if (filterType !== 'all') {
+                filtered = filtered.filter(t => t.type === filterType);
+            }
+
+            // Sort by date descending
+            filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            if (filtered.length === 0) {
+                list.innerHTML = '<div class="empty-state">Nenhuma transação encontrada</div>';
+                return;
+            }
+
+            list.innerHTML = filtered.map(t => `
+                <div class="transaction-item ${t.type}">
+                    <div class="transaction-info">
+                        <h4>${t.desc}</h4>
+                        <p>${formatDate(t.date)}</p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div class="transaction-amount ${t.type}">
+                            ${t.type === 'receita' ? '+' : '-'} ${formatCurrency(t.value)}
+                        </div>
+                        <button class="delete-transaction" onclick="deleteTransaction(${t.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteTransaction(id) {
+            if (confirm('Deseja excluir esta transação?')) {
+                transactions = transactions.filter(t => t.id !== id);
+                updateFinanceSummary();
+                renderTransactions();
+                renderMonthlyChart();
+                saveToLocalStorage();
+                showToast('Transação excluída!');
+            }
+        }
+
+        function filterTransactions() {
+            renderTransactions();
+        }
+
+        function renderMonthlyChart() {
+            const chart = document.getElementById('monthlyChart');
+            const months = {};
+            
+            // Group by month
+            transactions.forEach(t => {
+                const month = t.date.substring(0, 7); // YYYY-MM
+                if (!months[month]) {
+                    months[month] = { receitas: 0, despesas: 0 };
+                }
+                if (t.type === 'receita') {
+                    months[month].receitas += t.value;
+                } else {
+                    months[month].despesas += t.value;
+                }
+            });
+
+            const sortedMonths = Object.keys(months).sort().slice(-6); // Last 6 months
+            
+            if (sortedMonths.length === 0) {
+                chart.innerHTML = '<div class="empty-state" style="width: 100%;">Sem dados para exibir</div>';
+                return;
+            }
+
+            const maxValue = Math.max(...sortedMonths.map(m => Math.max(months[m].receitas, months[m].despesas)));
+
+            chart.innerHTML = sortedMonths.map(month => {
+                const data = months[month];
+                const receitaHeight = maxValue > 0 ? (data.receitas / maxValue * 150) : 0;
+                const despesaHeight = maxValue > 0 ? (data.despesas / maxValue * 150) : 0;
+                
+                return `
+                    <div class="bar-group">
+                        <div style="display: flex; gap: 5px; align-items: end; height: 160px;">
+                            <div class="bar" style="height: ${receitaHeight}px; background: linear-gradient(to top, var(--success), #5cb85c); width: 25px;">
+                                ${receitaHeight > 20 ? `<div class="bar-value">R$${(data.receitas/1000).toFixed(1)}k</div>` : ''}
+                            </div>
+                            <div class="bar" style="height: ${despesaHeight}px; background: linear-gradient(to top, var(--danger), #ff6b6b); width: 25px;">
+                                ${despesaHeight > 20 ? `<div class="bar-value">R$${(data.despesas/1000).toFixed(1)}k</div>` : ''}
+                            </div>
+                        </div>
+                        <div class="bar-label">${formatMonth(month)}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function exportFinanceData() {
+            let csv = 'Data,Descrição,Tipo,Valor\n';
+            
+            const filterMonth = document.getElementById('filterMonth').value;
+            let filtered = transactions;
+            if (filterMonth) {
+                filtered = filtered.filter(t => t.date.startsWith(filterMonth));
+            }
+            
+            filtered.sort((a, b) => new Date(a.date) - new Date(b.date));
+            
+            filtered.forEach(t => {
+                csv += `${t.date},${t.desc},${t.type === 'receita' ? 'Receita' : 'Despesa'},${t.value.toFixed(2)}\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `financeiro_palacio_${new Date().toISOString().split('T')[0]}.csv`;
+            link.click();
+            
+            showToast('Dados exportados com sucesso!');
+        }
+
+        // Agendamento
+        function handleBooking(e) {
+            e.preventDefault();
+            const name = document.getElementById('clientName').value;
+            const phone = document.getElementById('clientPhone').value;
+
+            const appointment = {
+                id: Date.now(),
+                name,
+                phone,
+                date: new Date().toLocaleString('pt-BR')
+            };
+
+            appointments.push(appointment);
+            saveToLocalStorage();
+            
+            const message = `Olá! Meu nome é ${name} e gostaria de agendar um horário no Palácio da Beleza. Meu telefone é ${phone}.`;
+            const whatsappUrl = `https://wa.me/5582999190820?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+
+            document.getElementById('clientName').value = '';
+            document.getElementById('clientPhone').value = '';
+            
+            showToast('Agendamento solicitado! Redirecionando para o WhatsApp...');
+        }
+
+        function renderAppointments() {
+            const list = document.getElementById('appointmentsList');
+            if (appointments.length === 0) {
+                list.innerHTML = '<div class="empty-state">Nenhum agendamento solicitado ainda</div>';
+                return;
+            }
+
+            list.innerHTML = appointments.map(app => `
+                <div class="appointment-item">
+                    <div class="appointment-info">
+                        <h4>${app.name}</h4>
+                        <p><i class="fab fa-whatsapp"></i> ${app.phone} | Solicitado em: ${app.date}</p>
+                    </div>
+                    <a href="https://wa.me/55${app.phone.replace(/\D/g, '')}" target="_blank" class="map-btn">
+                        <i class="fab fa-whatsapp"></i> Contatar
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        // Utilitários
+        function formatCurrency(value) {
+            return 'R$ ' + value.toFixed(2).replace('.', ',');
+        }
+
+        function formatDate(dateString) {
+            const [year, month, day] = dateString.split('-');
+            return `${day}/${month}/${year}`;
+        }
+
+        function formatMonth(monthString) {
+            const [year, month] = monthString.split('-');
+            const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+            return `${months[parseInt(month) - 1]}/${year.slice(2)}`;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // LocalStorage
+        function saveToLocalStorage() {
+            localStorage.setItem('palacioServices', JSON.stringify(services));
+            localStorage.setItem('palacioAppointments', JSON.stringify(appointments));
+            localStorage.setItem('palacioTransactions', JSON.stringify(transactions));
+        }
+
+        function loadFromLocalStorage() {
+            const savedServices = localStorage.getItem('palacioServices');
+            const savedAppointments = localStorage.getItem('palacioAppointments');
+            const savedTransactions = localStorage.getItem('palacioTransactions');
+            
+            if (savedServices) {
+                services = JSON.parse(savedServices);
+                renderServices();
+            }
+            if (savedAppointments) {
+                appointments = JSON.parse(savedAppointments);
+            }
+            if (savedTransactions) {
+                transactions = JSON.parse(savedTransactions);
+            }
+        }
+
+        // Fechar modal ao clicar fora
+        window.onclick = function(event) {
+            const modal = document.getElementById('loginModal');
+            if (event.target === modal) {
+                closeLoginModal();
+            }
+        }
+    </script>
+</body>
+</html>
